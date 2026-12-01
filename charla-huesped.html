@@ -142,78 +142,146 @@ header.hero p.pill,header.hero p.brandline{max-width:none}header.hero p.pill{dis
 section.dark+section.dark{margin-top:12px}
 .wa{position:fixed;right:16px;bottom:20px;z-index:7;width:62px;height:62px;border-radius:50%;background:#1F7A4D;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
 @media(max-width:600px){.wa{right:12px;bottom:calc(76px + env(safe-area-inset-bottom));width:56px;height:56px}footer.dark{padding-bottom:160px}}
-</style><style>#lugar .buy{max-width:440px;margin:24px auto 0}#lugar .buy s,#lugar .buy span{display:block}.step b{display:inline-grid}</style></head><body><nav class="top" aria-label="Secciones"><div class="w wide"><a href="#inicio" class="brand"><img src="/logo.webp" width="420" height="174" alt="Angélica Daona"></a><em class="mid" style="font-style:normal">Charla en vivo · 14 de diciembre</em><span><a class="go" href="#lugar">Mi lugar</a></span></div></nav>
+</style><style>
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:960px;margin:0 auto;padding:12px 16px}
+.fotos.una{grid-template-columns:1fr}
+.foto{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 14px 34px rgba(12,53,71,.16)}
+.fotos .foto{height:100%;object-fit:cover}.fotos .ancha{height:auto;aspect-ratio:16/9}
+.foto.yo{max-width:340px;margin:10px auto 26px}
+@media(max-width:600px){.fotos{grid-template-columns:1fr}.fotos .ancha{aspect-ratio:4/3}}
+body{font-size:19.5px}
+.lead{font-size:1.28rem}
+h1,h2,.xl,.big{font-weight:800}
+header.hero h1{font-weight:800;font-size:clamp(2.45rem,7.6vw,4rem)}
+h2{font-size:clamp(2rem,6vw,2.7rem)}.xl{font-size:clamp(2.3rem,8vw,3.6rem)}h3{font-size:1.4rem}
+.box h3,.dark .box h3{font-size:1.35rem}.prod h3{font-size:clamp(1.9rem,6vw,2.6rem)}
+.btn{font-size:1.22rem;padding:18px 28px}
+.pill,.k{font-size:1.02rem;font-weight:600}.chips li{font-size:1.02rem;font-weight:600}.urg{font-size:1.15rem;font-weight:800}
+.src{font-size:.9rem}.mark1{font-size:clamp(.95rem,3vw,1.15rem);letter-spacing:.3em}
+.fan{height:390px}.fan li{width:220px;height:280px;margin-left:-110px}.fan p{font-size:1.32rem}
+summary{font-size:1.2rem;font-weight:700}.easy{font-size:1.5rem}.llevas li{margin-bottom:14px}.buy b{font-size:3.2rem}.buy s,.buy span{display:block;font-size:1.05rem}
+.top span a.go{font-size:1rem}
+</style></head><body><nav class="top" aria-label="Secciones"><div class="w wide"><a href="#inicio" class="brand"><img src="/logo.webp" width="420" height="174" alt="Angélica Daona"></a><em class="mid" style="font-style:normal">Charla en vivo · 14 de diciembre</em><span><a class="go" href="#lugar">Mi lugar</a></span></div></nav>
 <main><header id="inicio" class="hero c"><div class="w">
 <p class="pill">Lunes 14 de diciembre · 17:00 h · En vivo y online</p>
-<h1 style="margin-top:26px">¿Sabés cómo busca hoy el huésped que <mark>querés recibir</mark>?</h1>
-<p class="lead"><strong>Cómo busca y consume hoy tu huésped.</strong> Una charla para alojamientos que quieren llegar a la temporada con información.</p>
+<p class="brandline" style="margin:0"><span class="mark1">Temporada de verano</span><span class="mark2">Tu huésped <i>2027</i></span></p>
+<svg class="trend" viewBox="0 0 340 34" aria-hidden="true"><path d="M4 28L70 25L112 29L170 18L214 22L322 8" fill="none" stroke="#E8874A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="322" cy="8" r="9" fill="#E8874A" opacity=".25"/><circle cx="322" cy="8" r="4" fill="#C65F2A"/></svg>
+<h1>¿Sabés cómo busca hoy el huésped que <mark>querés recibir</mark>?</h1>
+<p class="lead"><strong>Si empezar a hacer descuentos es tu única estrategia, esta charla no es para vos.</strong></p>
+<p class="lead">En tu hospedaje hay algo que no se copia. Falta que tu huésped lo vea.</p>
+<div class="count" id="count" hidden><p>Para la charla faltan</p><div><b><span></span><small>días</small></b><b><span></span><small>horas</small></b><b><span></span><small>min</small></b><b><span></span><small>seg</small></b></div></div>
 <a class="btn" href="https://wa.me/5493812164856?text=Hola%20Ang%C3%A9lica%2C%20quiero%20mi%20lugar%20en%20la%20charla%20del%20lunes%2014%20de%20diciembre.%20Soy%20___%2C%20de%20___.">Quiero mi lugar →</a>
-<p class="urg">Precio de lanzamiento: $10.000 · Si no podés asistir, queda grabada</p>
+<p class="urg">Precio de lanzamiento: $10.000</p>
+<ul class="chips"><li class="on">Lunes 14 · 17:00 h</li><li>En vivo y online</li><li>Queda grabada</li></ul>
 </div></header>
 
+<section class="slides" aria-labelledby="dolores"><h2 id="dolores" class="xl">Si nada de esto te pasa, cerrá esta página</h2>
+<ul class="fan" tabindex="0">
+<li style="--i:0"><b>01</b><p>Te preguntan <strong>cuánto sale</strong>, contestás y no te escriben más.</p></li>
+<li style="--i:1"><b>02</b><p>Bajás para llenar la semana, y la semana sigue floja.</p></li>
+<li style="--i:2"><b>03</b><p>Tus fotos y las del de al lado cuentan lo mismo: la cama, la parrilla, la vista.</p></li>
+<li style="--i:3"><b>04</b><p>Lo mejor de quedarse con vos se descubre recién al llegar.</p></li>
+<li style="--i:4"><b>05</b><p>Tu huésped se va sin enterarse de todo lo que había para hacer.</p></li>
+<li style="--i:5" class="dup" aria-hidden="true"><b>01</b><p>Te preguntan <strong>cuánto sale</strong>, contestás y no te escriben más.</p></li>
+<li style="--i:6" class="dup" aria-hidden="true"><b>02</b><p>Bajás para llenar la semana, y la semana sigue floja.</p></li>
+<li style="--i:7" class="dup" aria-hidden="true"><b>03</b><p>Tus fotos y las del de al lado cuentan lo mismo: la cama, la parrilla, la vista.</p></li>
+<li style="--i:8" class="dup" aria-hidden="true"><b>04</b><p>Lo mejor de quedarse con vos se descubre recién al llegar.</p></li>
+<li style="--i:9" class="dup" aria-hidden="true"><b>05</b><p>Tu huésped se va sin enterarse de todo lo que había para hacer.</p></li>
+</ul>
+<p class="lead" style="padding:0 20px">¿Te reconociste en alguna? Entonces seguí leyendo.</p></section>
+
+<div class="fotos una"><img class="foto ancha" src="/desayuno-ventana-montana-alojamiento-noa.webp" width="1600" height="900" alt="Pareja mirando las montañas desde un alojamiento, con el desayuno servido" loading="lazy" decoding="async"></div>
 <section class="dark c"><div class="w n">
-<h2 class="xl">Publicás, bajás el precio y seguís esperando</h2>
-<p class="lead">¿Y si antes mirás el viaje desde el lado de quien está por elegir?</p>
-<p>Cuando no sabés dónde busca, qué compara ni qué quiere vivir, cada decisión es una prueba: qué publicar, qué contar, qué ofrecer.</p>
-<p><strong>Con información se puede actuar a tiempo.</strong></p>
+<h2 class="xl">Bajar el precio no es un plan</h2>
+<p class="lead">Te escriben: “¿Me hacés un mejor precio?”. Y no sabés qué responder.</p>
+<p>Si decís que no, sentís que perdés la reserva. Si decís que sí, te queda menos por la misma noche.</p>
+<p><strong>Si tu huésped no ve la diferencia, va a mirar el número.</strong></p>
+<p>Antes de reservar mira tus fotos, lee lo que cuentan otros e intenta imaginarse ahí. Si lo que encuentra se parece a todo lo demás, le queda una sola cosa para comparar.</p>
+<p class="lead"><strong>¿Sabés qué busca, qué mira y qué quiere vivir antes de elegir?</strong></p>
 </div></section>
 
+<section class="dark c" id="cuenta"><div class="w n">
+<h2 class="xl">Dale, bajá el precio. Pero mirá lo que pasa</h2>
+<p class="lead">Un ejemplo con una cabaña: cobrás <strong>$100.000</strong> la noche. Atenderla (limpieza, lavado, servicios) te cuesta <strong>$30.000</strong>.</p>
+<div class="grid g3">
+<div class="box"><h3>Hoy, reserva directa</h3><p>De cada noche te quedan <strong>$70.000</strong>.</p><span class="num">10 noches</span><p>para juntar $700.000.</p></div>
+<div class="box yes"><h3>Si bajás un 20 %</h3><p>Cobrás $80.000 y te quedan <strong>$50.000</strong>.</p><span class="num">14 noches</span><p>para juntar los mismos $700.000.</p></div>
+<div class="box yes"><h3>Si entra por una OTA</h3><p>Con 15 % de comisión te quedan <strong>$55.000</strong>.</p><span class="num">13 noches</span><p>para juntar los mismos $700.000.</p></div>
+</div>
+<p class="big">4 noches más de trabajo para ganar lo mismo.</p>
+<p>Bajaste un 20 %, pero ahora tenés que vender un 40 % más. Porque tu costo no bajó: todo el descuento salió de lo que te queda.</p>
+<p class="lead"><strong>La comisión de las OTAs también es bajar el precio:</strong> no tocás tu tarifa, pero te queda menos por cada noche.</p>
+<p class="src">Valores de ejemplo, antes de gastos fijos. Comisión de referencia en Argentina: cerca del 15 % (iProfesional, consultado el 1/12/2026); la tuya depende de tu contrato. No es una recomendación de tarifa: hacé la cuenta con tus números.</p>
+</div></section>
+
+<section><div class="w n">
+<h2>Competir por precio es jugar el juego de las OTAs</h2>
+<p>Las plataformas de reserva ganan una comisión por cada reserva y reúnen miles de alojamientos: su negocio es el <strong>volumen</strong>.</p>
+<p>El tuyo no. Vos tenés <strong>las plazas que tenés</strong>, y bajar el precio no te suma ni una.</p>
+<p class="lead"><strong>Ellas pueden jugar al volumen. Vos necesitás que te elijan.</strong></p>
+</div></section>
+
+<div class="fotos"><img class="foto " src="/home-4.webp" width="576" height="480" alt="Familia comparando alojamientos en una notebook" loading="lazy" decoding="async"><img class="foto " src="/home-5.webp" width="576" height="480" alt="Tres amigas mirando una tablet en un café" loading="lazy" decoding="async"></div>
 <section class="c"><div class="w n">
 <p class="k">El mercado cambió</p>
 <h2 class="xl">En noviembre, muchas reservas se cerraron cerca de la salida</h2>
-<p>Fue lo que pasó en el feriado largo de noviembre en el país, cuando la estadía promedio fue de 2 días.</p>
+<p class="lead">Pasó en el feriado largo en el país, con una estadía promedio de 2 días. <strong>Con información se puede actuar a tiempo.</strong></p>
 <p class="src">Fuente: <a class="plain" href="https://panoramadirecto.com/antesala-del-verano-que-dejo-el-ultimo-fin-de-semana-largo-y-que-esperar-para-la-temporada/">CAME, 23/11/2026, publicado por Panorama Directo</a>. Dato nacional.</p>
 </div></section>
 
-<section><div class="w">
-<h2 class="xl c">Qué vamos a ver</h2>
-<div class="grid g2">
-<div class="box"><h3>1. Cómo busca</h3><p>Qué hace tu huésped antes de viajar.</p></div>
-<div class="box"><h3>2. Cómo elige</h3><p>Qué mira y compara para decidir dónde quedarse.</p></div>
-<div class="box"><h3>3. Qué consume</h3><p>Qué quiere vivir y qué experiencias busca.</p></div>
-<div class="box"><h3>4. Qué revisar</h3><p>Qué podés mirar en tu alojamiento antes de la temporada.</p></div>
-</div></div></section>
-
-<section class="dark c"><div class="w">
-<h2 class="xl">Qué te llevás</h2>
-<div class="grid g2 left">
-<div class="box"><h3>Cómo busca tu huésped</h3><p>Para pensar dónde y cómo tiene que encontrarte.</p></div>
-<div class="box"><h3>Qué mira para elegir</h3><p>Para revisar si se entiende por qué quedarse con vos.</p></div>
-<div class="box"><h3>Qué quiere vivir</h3><p>Para pensar qué contar y qué experiencias mostrar.</p></div>
-<div class="box"><h3>Qué revisar antes de la temporada</h3><p>Para saber por dónde empezar en tu alojamiento.</p></div>
-</div>
-<p class="lead" style="margin-top:18px"><strong>Y la charla grabada, por si no podés asistir en vivo.</strong></p>
-</div></section>
-
-<section id="lugar" class="alt c"><div class="w n">
-<h2 class="xl">Tu lugar en la charla</h2>
-<div class="buy"><s>Valor $40.000</s><b>$10.000</b><span>Precio de lanzamiento · Lunes 14 de diciembre, 17:00 h · En vivo y online · Queda grabada</span><a class="btn" href="https://wa.me/5493812164856?text=Hola%20Ang%C3%A9lica%2C%20quiero%20mi%20lugar%20en%20la%20charla%20del%20lunes%2014%20de%20diciembre.%20Soy%20___%2C%20de%20___.">Quiero mi lugar →</a></div>
-<div class="grid g3 left" style="margin-top:28px">
+<section id="lugar"><div class="w wide">
+<div class="c"><p class="k">La solución</p>
+<h2 class="xl">Mirá el viaje como lo mira tu huésped</h2>
+<p class="lead">Para que cuando te pregunten el precio, tengas con qué responder además de un número.</p></div>
+<div class="shop"><article class="prod feat">
+<p class="tag">Precio de lanzamiento</p>
+<p class="k">Charla en vivo y online</p>
+<h3>Cómo busca y consume hoy tu huésped</h3>
+<p class="easy">Qué te llevás</p>
+<ul class="llevas">
+<li><strong>Cómo busca tu huésped:</strong> para pensar dónde y cómo tiene que encontrarte.</li>
+<li><strong>Qué mira para elegir:</strong> para revisar si se entiende por qué quedarse con vos.</li>
+<li><strong>Qué quiere vivir:</strong> para saber qué contar y qué experiencias mostrar.</li>
+<li><strong>Qué revisar antes de la temporada:</strong> para saber por dónde empezar.</li>
+<li><strong>La charla grabada:</strong> la tenés si no podés asistir en vivo.</li>
+</ul>
+<div class="buy"><s>Valor $40.000</s><b>$10.000</b><span>Lunes 14 de diciembre · 17:00 h · En vivo y online</span><a class="btn" href="https://wa.me/5493812164856?text=Hola%20Ang%C3%A9lica%2C%20quiero%20mi%20lugar%20en%20la%20charla%20del%20lunes%2014%20de%20diciembre.%20Soy%20___%2C%20de%20___.">Quiero mi lugar →</a></div>
+</article></div>
+<div class="grid g3" style="margin-top:34px">
 <div class="box step"><b>1</b><p>Tocás “Quiero mi lugar” y me escribís por WhatsApp.</p></div>
 <div class="box step"><b>2</b><p>Te envío el enlace para pagar.</p></div>
 <div class="box step"><b>3</b><p>Cuando se confirma el pago, recibís el acceso.</p></div>
 </div></div></section>
+
+<div class="fotos una"><img class="foto ancha" src="/home-7.webp" width="544" height="453" alt="Familia con valijas llegando a una cabaña" loading="lazy" decoding="async"></div>
+<section class="alt c"><div class="w">
+<h2 class="xl">Esta charla no es para todos</h2>
+<div class="grid g2 left">
+<div class="box"><h3>No es para vos si…</h3><ul><li>Querés que te diga cuánto cobrar.</li><li>Buscás un truco para llenar de un día para otro.</li><li>Pensás que tu lugar es igual a todos y que está bien así.</li></ul></div>
+<div class="box yes"><h3>Es para vos si…</h3><ul><li>Sabés que tu lugar tiene algo y no se está viendo.</li><li>Te cansaste de explicar por qué vale lo que vale.</li><li>Querés llegar a la temporada con algo propio para contar.</li></ul></div>
+</div><a class="btn" href="https://wa.me/5493812164856?text=Hola%20Ang%C3%A9lica%2C%20quiero%20mi%20lugar%20en%20la%20charla%20del%20lunes%2014%20de%20diciembre.%20Soy%20___%2C%20de%20___.">Quiero mi lugar →</a></div></section>
 
 <section><div class="w n">
 <h2>Antes de escribirme</h2>
 <details><summary>¿Para quién es?</summary><p>Para quienes tienen o gestionan un alojamiento y quieren entender mejor a su huésped antes de la temporada.</p></details>
 <details><summary>¿A qué hora es?</summary><p>El lunes 14 de diciembre a las 17:00 h de Argentina.</p></details>
 <details><summary>¿Y si no puedo asistir?</summary><p>La charla queda grabada.</p></details>
-<details><summary>¿Qué mensajes voy a recibir?</summary><p>Si me escribís, te respondo con el pago, el acceso y la información de esta charla.</p></details>
 </div></section>
 
 <section class="c"><div class="w n">
 <h2>Seguimos en el grupo de WhatsApp</h2>
-<p>Cada semana comparto tendencias, noticias de marketing y oportunidades para alojamientos.</p>
+<p class="lead">Cada semana comparto tendencias, noticias de marketing y oportunidades para alojamientos.</p>
 <a class="btn alt2" style="background:#0A2E3C" href="https://chat.whatsapp.com/LTU48HSq6P3KzXwCU9W4xF">Sumarme al grupo →</a>
-<p class="src" style="margin-top:12px">El grupo es abierto. Los otros integrantes pueden ver datos como tu teléfono. El acceso a la charla se envía aparte, con el pago confirmado.</p>
+<p class="src" style="margin-top:14px">En el grupo, otros integrantes pueden ver datos como tu teléfono. El acceso a la charla se envía aparte, con el pago confirmado.</p>
 </div></section>
 
 <section id="soy" class="c"><div class="w n">
 <h2 class="xl">¡Hola! Soy Angélica</h2>
-<p class="lead">Esta charla ya la brindé en cámaras y en capacitaciones privadas. Ahora podés sumarte de forma particular.</p>
+<img class="foto yo" src="/angelica.webp" width="800" height="1000" alt="Angélica Daona" loading="lazy" decoding="async">
+<p class="lead">Quien te va a acompañar en este proceso. Esta charla ya la brindé en cámaras y en capacitaciones privadas; ahora podés sumarte de forma particular.</p>
 <p>Diseño estrategias digitales para alojamientos y experiencias en Tucumán. Soy Licenciada en Diseño Gráfico, especializada en Marketing Digital (certificación de la Universidad de Buenos Aires).</p>
 <p>Tengo más de 20 años en comunicación.</p>
 <a class="btn" href="https://wa.me/5493812164856?text=Hola%20Ang%C3%A9lica%2C%20quiero%20mi%20lugar%20en%20la%20charla%20del%20lunes%2014%20de%20diciembre.%20Soy%20___%2C%20de%20___.">Quiero mi lugar →</a>
 </div></section></main>
-<footer class="dark c"><div class="w"><img class="logo" src="/logo.webp" width="420" height="174" alt="Angélica Daona" style="margin:0 auto 12px"><p>WhatsApp <a href="https://wa.me/5493812164856">+54 9 381 216-4856</a><br><a href="https://angelicadaona.com.ar">angelicadaona.com.ar</a> · <a href="https://instagram.com/angelicadaona">@angelicadaona</a></p></div></footer><a class="wa" href="https://wa.me/5493812164856?text=Hola%20Ang%C3%A9lica%2C%20quiero%20mi%20lugar%20en%20la%20charla%20del%20lunes%2014%20de%20diciembre.%20Soy%20___%2C%20de%20___." aria-label="Escribime por WhatsApp" title="Escribime por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><g fill="#1F7A4D"><circle cx="8" cy="10.5" r="1.3"/><circle cx="12" cy="10.5" r="1.3"/><circle cx="16" cy="10.5" r="1.3"/></g></svg></a></body></html>
+<footer class="dark c"><div class="w"><img class="logo" src="/logo.webp" width="420" height="174" alt="Angélica Daona" style="margin:0 auto 12px"><p>WhatsApp <a href="https://wa.me/5493812164856">+54 9 381 216-4856</a><br><a href="https://angelicadaona.com.ar">angelicadaona.com.ar</a> · <a href="https://instagram.com/angelicadaona">@angelicadaona</a></p></div></footer><a class="wa" href="https://wa.me/5493812164856?text=Hola%20Ang%C3%A9lica%2C%20quiero%20mi%20lugar%20en%20la%20charla%20del%20lunes%2014%20de%20diciembre.%20Soy%20___%2C%20de%20___." aria-label="Escribime por WhatsApp" title="Escribime por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><g fill="#1F7A4D"><circle cx="8" cy="10.5" r="1.3"/><circle cx="12" cy="10.5" r="1.3"/><circle cx="16" cy="10.5" r="1.3"/></g></svg></a>
+<script>(function(){var t=new Date('2026-12-14T17:00:00-03:00').getTime(),c=document.getElementById('count'),s=c.querySelectorAll('b span');function f(){var d=t-Date.now();if(d<=0){c.hidden=true;return}c.hidden=false;[d/864e5,d/36e5%24,d/6e4%60,d/1e3%60].forEach(function(v,i){s[i].textContent=Math.floor(v)})}f();setInterval(f,1000)})()</script></body></html>
