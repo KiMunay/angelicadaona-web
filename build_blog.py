@@ -7,7 +7,7 @@ from datetime import date
 DOMINIO = os.environ.get('SITE_URL', 'https://angelicadaona.com.ar').rstrip('/')
 SRC, OUT = 'content/blog', 'blog'
 MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']
-PAGINAS = ['', 'diagnostico.html', 'encontrar.html', 'contenido.html', 'elegir.html', 'reservar.html', 'contacto.html']
+PAGINAS = ['', 'diagnostico.html', 'encontrar.html', 'contenido.html', 'elegir.html', 'reservar.html', 'contacto.html', 'capacitaciones']
 esc = lambda t: html.escape(t, quote=True)
 def fecha_es(d): y, m, dd = map(int, d.split('-')); return f'{dd} de {MESES[m-1]} de {y}'
 
@@ -148,10 +148,45 @@ for i, a in enumerate(arts):
     open(f"{OUT}/{a['slug']}/index.html", 'w', encoding='utf-8').write(
         pagina(titulo_pag(a), a.get('descripcion', a['resumen']), f"{DOMINIO}/blog/{a['slug']}/", og_de(a), cuerpo, '../../', extra))
 
+IDX_CSS = """<style>/*blog-idx*/
+.bx{background:#F7F1EA;color:#0A2E3C;border-radius:20px;padding:44px clamp(16px,3.4vw,40px) 52px;max-width:1160px;margin:18px auto 40px}
+.bx-hero{display:grid;grid-template-columns:3fr 2fr;gap:18px 40px;align-items:end;margin-bottom:34px}
+.bx-pill{display:inline-block;background:#0A2E3C;color:#fff;border-radius:999px;padding:8px 16px;font:700 13px/1.2 Ubuntu,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.bx h1{margin:14px 0 0;color:#0A2E3C;font:700 clamp(34px,5vw,56px)/1.08 Ubuntu,sans-serif;text-wrap:balance}.bx h1 em{font-style:normal;color:#A8451F}
+.bx-hero p{margin:0;color:#33464f;font-size:18px;line-height:1.55}
+.bx a{text-decoration:none}.bx h2{margin:0;font:700 22px/1.25 Ubuntu,sans-serif;color:inherit;text-wrap:balance}
+.bx time{font:700 13px/1 Ubuntu,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.bx .go{margin-top:auto;padding-top:6px;font:700 17px/1.2 Ubuntu,sans-serif;color:#A8451F}
+.bx-card{display:flex;flex-direction:column;min-width:0;border-radius:20px;overflow:hidden;color:#0A2E3C;box-shadow:0 10px 28px rgba(10,46,60,.10);transition:translate .25s,box-shadow .25s}
+.bx-card:hover{translate:0 -5px;box-shadow:0 18px 36px rgba(10,46,60,.18)}.bx-card figure{margin:0;overflow:hidden;position:relative}
+.bx-card img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;transition:scale .6s}.bx-card:hover img{scale:1.05}
+.bx-card>div{display:flex;flex-direction:column;gap:12px;padding:22px 22px 26px;flex:1}.bx-card p{margin:0;font-size:16px;line-height:1.55;color:#33464f}
+.bx-feat{flex-direction:row;background:#0A2E3C;color:#fff;margin-bottom:30px}.bx-feat figure{flex:0 0 54%}.bx-feat img{aspect-ratio:auto;min-height:340px}
+.bx-feat>div{justify-content:center;padding:34px clamp(20px,3vw,40px)}.bx-feat h2{font-size:clamp(24px,2.8vw,34px)}.bx-feat p{color:#E4EDF0}.bx-feat .go{margin-top:4px;color:#F2A27E}.bx-feat time{color:#F2A27E}
+.bx-tag{position:absolute;top:14px;right:14px;z-index:1;background:#F2C14E;color:#0A2E3C;border-radius:999px;padding:7px 13px;font:700 12px/1 Ubuntu,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.bx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.bx-grid .bx-card:nth-child(3n+1){background:#F9DFD0}.bx-grid .bx-card:nth-child(3n+2){background:#DCECEE}.bx-grid .bx-card:nth-child(3n){background:#F3E7C9}
+.bx-join{margin-top:44px;text-align:center;background:#fff;border-radius:20px;padding:36px 20px}.bx-join h2{font-size:28px}.bx-join p{margin:12px auto;max-width:52ch;color:#33464f}.bx-join small{display:block;color:#5d6d75;max-width:52ch;margin:14px auto 0;font-size:13px}
+.bx-btn{display:inline-block;margin-top:8px;background:#A8451F;color:#fff!important;border-radius:999px;padding:16px 30px;font:700 18px/1 Ubuntu,sans-serif}
+@media (max-width:900px){.bx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.bx{border-radius:0;margin-inline:-4px}.bx-hero{grid-template-columns:minmax(0,1fr)}.bx-grid{grid-template-columns:minmax(0,1fr)}.bx-feat{flex-direction:column}.bx-feat figure{flex:none}.bx-feat img{min-height:0;aspect-ratio:4/3}}
+@media (prefers-reduced-motion:no-preference){.bx-hero>*,.bx-card,.bx-join{animation:bxin .75s cubic-bezier(.2,.7,.2,1) backwards}.bx-hero>*:nth-child(2){animation-delay:.12s}.bx-feat{animation-delay:.22s}.bx-grid .bx-card{animation-delay:.34s}@supports (animation-timeline:view()){.bx-grid .bx-card,.bx-join{animation-timeline:view();animation-range:entry 0% entry 55%;animation-delay:0s}}}
+@keyframes bxin{from{opacity:0;translate:0 30px}}
+</style>"""
+def nota(a, destacada=False):
+    img = f'<img src="blog/img/{esc(a["imagen"])}" alt="{esc(a.get("alt",""))}" width="1200" height="630" ' + ('fetchpriority="high">' if destacada else 'loading="lazy">') if a.get('imagen') else ''
+    tag = '<span class="bx-tag">Última nota</span>' if destacada else ''
+    fig = f'<figure>{tag}{img}</figure>' if img else ''
+    return f'<a class="bx-card{" bx-feat" if destacada else ""}" href="blog/{a["slug"]}/index.html">{fig}<div><time datetime="{a["fecha"]}">{fecha_es(a["fecha"])}</time><h2>{esc(a["titulo"])}</h2><p>{esc(a["resumen"])}</p><span class="go">Leer la nota →</span></div></a>'
+
 # ---------- índice ----------
-lista = ''.join(tarjeta(a) for a in arts) or '<p>Pronto vas a encontrar acá los primeros artículos.</p>'
-idx = f'''<div class="bl-wrap"><section class="bl-hero"><div class="eyebrow">Blog</div><h1>Ideas para que tu alojamiento sea encontrado, elegido y reservado</h1><p>Respuestas claras a las preguntas que se hacen los dueños de alojamientos, una por semana.</p></section>
-<section class="bl-grid" aria-label="Artículos">{lista}</section></div>'''
+if arts:
+    lista = nota(arts[0], True) + ('<div class="bx-grid">' + ''.join(nota(x) for x in arts[1:]) + '</div>' if arts[1:] else '')
+else:
+    lista = '<p>Pronto vas a encontrar acá los primeros artículos.</p>'
+idx = f'''<div class="bx"><section class="bx-hero" style="padding:0;border:0"><div><span class="bx-pill">Blog</span><h1>Ideas para que tu alojamiento sea <em>encontrado, elegido y reservado</em></h1></div><p>Respuestas claras a las preguntas que se hacen los dueños de alojamientos.</p></section>
+<div aria-label="Artículos">{lista}</div>
+<div class="bx-join"><h2>Seguimos en el grupo de WhatsApp</h2><p>Cada semana comparto tendencias, noticias de marketing y oportunidades para alojamientos.</p><a class="bx-btn" href="https://chat.whatsapp.com/LTU48HSq6P3KzXwCU9W4xF">Sumarme al grupo →</a><small>En el grupo, otros integrantes pueden ver datos como tu teléfono.</small></div></div>'''
+idx = IDX_CSS + idx
 ld = {"@context": "https://schema.org", "@type": "Blog", "name": "Blog de Angélica Daona", "url": DOMINIO + "/blog/", "inLanguage": "es-AR",
       "blogPost": [{"@type": "BlogPosting", "headline": a['titulo'], "url": f"{DOMINIO}/blog/{a['slug']}/", "datePublished": a['fecha']} for a in arts]}
 open(OUT + '/index.html', 'w', encoding='utf-8').write(pagina('Blog para dueños de alojamientos | Angélica Daona', 'Artículos sobre marketing digital para alojamientos de Argentina: cómo ser encontrado, elegido y reservado.', DOMINIO + '/blog/', DOMINIO + '/share-index.jpg', idx, '../', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n'))
